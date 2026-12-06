@@ -9,6 +9,8 @@
   --sans: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
+:root:lang(en) { --serif: Georgia, "Times New Roman", serif; }
+
 * { box-sizing: border-box; }
 
 html { font-size: 100%; }
@@ -67,7 +69,8 @@ img {
 }
 
 .masthead-link,
-.reading-link {
+.reading-link,
+.edition-links a {
   text-decoration-thickness: 1px;
   text-underline-offset: .28em;
 }
@@ -96,6 +99,11 @@ h1 {
   font-weight: 700;
   line-height: 1.27;
   letter-spacing: .025em;
+}
+
+:root:lang(en) h1 {
+  line-height: 1.15;
+  letter-spacing: normal;
 }
 
 h1 a { text-decoration: none; }
@@ -131,6 +139,14 @@ h1 a:hover,
   line-height: 1.8;
 }
 
+.featured-links,
+.edition-links {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .5rem 1.1rem;
+}
+
 .reading-link {
   color: var(--accent);
   font-weight: 600;
@@ -154,6 +170,20 @@ h1 a:hover,
 
 .article-header { margin-bottom: clamp(1.6rem, 4vw, 2.5rem); }
 
+.edition-links {
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.7;
+}
+
+.edition-links a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.edition-links a:hover { color: var(--accent); }
+
 .essay {
   width: min(100%, 41rem);
   margin: 2.4rem auto 0;
@@ -162,6 +192,12 @@ h1 a:hover,
   line-height: 1.95;
   letter-spacing: .015em;
   overflow-wrap: anywhere;
+}
+
+:root:lang(en) .essay {
+  line-height: 1.8;
+  letter-spacing: normal;
+  overflow-wrap: break-word;
 }
 
 .essay p { margin: 0 0 1.3em; }
