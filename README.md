@@ -1,6 +1,6 @@
 # 志怪者说
 
-浩气阁主的作品网站。[阅读首页](https://grazialin.github.io/)
+浩气阁主的作品网站。[阅读首页](https://xmeilin.github.io/)
 
 ## 取名的由来
 
@@ -11,7 +11,7 @@
 站点由 GitHub Pages 从 `main` 分支根目录发布。页面使用 HTML 和 CSS，无需安装依赖或执行构建。
 
 - `index.html` 是作品目录。
-- [《从千年虫到比特币：AI 时代的密码学危机》英文版](https://grazialin.github.io/en/articles/from-y2k-to-bitcoin/)收录于 `en/articles/from-y2k-to-bitcoin/`。
+- [《从千年虫到比特币：AI 时代的密码学危机》英文版](https://xmeilin.github.io/en/articles/from-y2k-to-bitcoin/)收录于 `en/articles/from-y2k-to-bitcoin/`。
 - `articles/tree-and-a-gram-of-gold/index.html` 是《宇宙里的一棵树和一克黄金》的中文版。
 - `en/articles/tree-and-a-gram-of-gold/index.html` 是同一篇文章的英文版。
 - `images/` 收录公开插画。
