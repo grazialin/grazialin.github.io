@@ -76,6 +76,7 @@ img {
 }
 
 .archive { padding-block: clamp(2.4rem, 5vw, 4.6rem) 3rem; }
+.featured + .featured { margin-top: clamp(2.4rem, 5vw, 4.6rem); }
 
 .metadata {
   display: flex;
@@ -93,7 +94,8 @@ img {
 h1,
 h2 { font-family: var(--serif); }
 
-h1 {
+h1,
+.featured h2 {
   margin: .6rem 0 1.4rem;
   font-size: clamp(2rem, 5vw, 3.65rem);
   font-weight: 700;
@@ -106,9 +108,11 @@ h1 {
   letter-spacing: normal;
 }
 
-h1 a { text-decoration: none; }
+h1 a,
+.featured h2 a { text-decoration: none; }
 
 h1 a:hover,
+.featured h2 a:hover,
 .wordmark:hover,
 .masthead-link:hover,
 .site-footer a:hover { color: var(--accent); }
@@ -240,7 +244,7 @@ h1 a:hover,
 
   .masthead { padding-block: .9rem; }
 
-  h1 { margin-bottom: 1rem; }
+  h1, .featured h2 { margin-bottom: 1rem; }
 
   .archive { padding-bottom: 1.5rem; }
 

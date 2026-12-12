@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From Y2K to Bitcoin: A Cryptographic Crisis in the Age of AI · 志怪者说</title>
+  <meta name="description" content="What the Y2K scare can teach us about Bitcoin’s signatures, the future of mining, and the role AI could play in proving how secure SHA-256 is.">
+  <link rel="canonical" href="https://grazialin.github.io/en/articles/from-y2k-to-bitcoin/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="志怪者说">
+  <meta property="og:title" content="From Y2K to Bitcoin: A Cryptographic Crisis in the Age of AI">
+  <meta property="og:description" content="What the Y2K scare can teach us about Bitcoin’s signatures, the future of mining, and the role AI could play in proving how secure SHA-256 is.">
+  <meta property="og:image" content="https://grazialin.github.io/images/from-y2k-to-bitcoin/cover.jpg">
+  <meta property="og:url" content="https://grazialin.github.io/en/articles/from-y2k-to-bitcoin/">
+  <meta property="article:published_time" content="2026-12-12">
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell masthead">
+      <a class="wordmark" href="../../../" lang="zh-CN">志怪者说</a>
+      <a class="masthead-link" href="../../../">Works</a>
+    </div>
+  </header>
+  <main class="article-page">
+    <article aria-labelledby="article-title">
+      <header class="article-header">
+        <p class="metadata"><span lang="zh-CN">浩气阁主</span><span class="meta-separator" aria-hidden="true">·</span><time datetime="2026-12-12">December 12, 2026</time></p>
+        <h1 id="article-title">From Y2K to Bitcoin: A Cryptographic Crisis in the Age of AI</h1>
+      </header>
+      <img class="cover" src="../../../images/from-y2k-to-bitcoin/cover.jpg" alt="Two technicians meet across time, between a Y2K control room and a Bitcoin mining rig." width="1921" height="819" fetchpriority="high">
+      <div class="essay">
+        <h2>1. Y2K and the Disaster That Didn’t Happen</h2>
+        <p>As the world was about to cross into a new millennium, we had a curious little episode called the Y2K crisis. It began with a small convenience. Back in the 1950s and ’60s, storage was expensive, so plenty of programs stored a year like 1968 as 68 and took the 19 for granted. We carried on that way for decades.</p>
+        <p>And so a crisis slowly took shape. Thanks to that one small shortcut, the world’s computers, we were told, wouldn’t make it into the new millennium. Systems would throw errors. Credit cards would be declined. Soon there were predictions that the banks would collapse and the internet would go down. Markets price in trouble while it still lies ahead.</p>
+        <p>In 1998, the American writer Gary North publicly predicted that the global banking system would collapse in 2000, with bank runs beginning in 1999. In a Gallup survey in March 1999, 22 percent of Americans with bank accounts thought the entire banking system would probably or certainly shut down. Forty-six percent thought people would panic and take all their money out.</p>
+        <p>The world survived. We made it through Y2K. The internet was alive and well, the banks were still standing, and our bank balances hadn’t vanished overnight. Amid the uproar, IBM shares fell nearly 15 percent in a single day, then gradually climbed again. Y2K didn’t destroy the internet. The catastrophes we’d pictured never came.</p>
+        <p>Three months later, the dot-com bubble began to burst. We’d blown this lovely, iridescent bubble ourselves, and suddenly there it was on the floor, a puddle of dirty, soapy water. The internet survived that, too. Something genuinely awful had happened, and eventually people found a way through it. In the 2010s the internet really took off, setting off another revolution in what people could produce.</p>
+        <p>Y2K was a small episode in the history of technology. Few people bring it up anymore. Give it a few centuries, maybe a thousand years, and people may forget it altogether. Things like the arrival of ChatGPT, or Claude cracking the Riemann hypothesis, are what will make it into the history books. Assuming people still teach history in chronological order by then.</p>
+        <p>What prompted me to write this was the market sell-off triggered by Anthropic’s recent findings in lattice cryptography. Some of the fallout reached the industry I work in. Like everyone else, I’ve had to sit down and study what happened, what it means, and what we can do about it.</p>
+        <p>Most of us have no wish to make a living off other people’s fear. Why spread more of it? We scare easily enough. Something that barely registers when you look back over ten years can feel profoundly uncertain, unsettling and bewildering while you’re living through it. That’s a perfectly reasonable way to feel.</p>
+        <p>I can imagine being told, for the first time, that the ground under my feet was part of a ball hanging in space. So much for solid ground. I can quite see why someone hearing this theory about the Earth might come apart. If the Earth really is a ball, how can you promise me I won’t fall off? What’s to stop me falling off right now?</p>
+        <h2>2. Bitcoin’s Two Cryptographic Mechanisms, and Where Each Is Vulnerable</h2>
+        <p>You can’t argue someone out of that fear. You can lay out the facts, work through the reasoning and explain things as plainly as you know how. Whether they still worry about falling off the Earth is up to them. So let’s start with two things Bitcoin does. Digital signatures verify who can spend the money. Proof of work (PoW) lets miners compete for the chance to add the next block to the ledger.</p>
+        <figure><a href="../../../images/from-y2k-to-bitcoin/mechanisms.png"><img src="../../../images/from-y2k-to-bitcoin/mechanisms.png" alt="Bitcoin uses double SHA-256 to compete for blocks and elliptic-curve signatures to authorize spending." width="2560" height="1154" loading="lazy"></a></figure>
+        <h3>Elliptic Curves: Safe for Now, Due for an Upgrade</h3>
+        <p>We’ve known for a long time that quantum computing poses a threat to elliptic-curve cryptography. There’s little point denying it. The private key signs, and the public key verifies the signature. If it becomes practical to work backward from a public key to its private key, funds whose public keys are already exposed could be stolen. That’s why people worry about the Bitcoin whales whose public keys are visible on the blockchain. The day an algorithm can do that calculation cheaply enough, those addresses become cash machines anyone can use.</p>
+        <p>We knew this already, didn’t we? I take it as a given that sufficiently powerful quantum computers will arrive eventually, whether in a thousand years, a hundred, or fifty. Even so, there’s a long way from an idea on paper to a machine somebody can actually run. Suppose AI discovers a faster way to break elliptic-curve cryptography. How much computing power would it take? How long would it run? What would it cost?</p>
+        <p>I have no doubt that AI brings that day closer. I think we have to face that fact. The fortunate thing about Bitcoin is that it has a community, with countless developers and others who have a stake in its future. And we know what a response would involve. Upgrade the signature scheme. Migrate the funds it used to protect.</p>
+        <p>As I said, knowing what to do and actually doing it are two different things. Will this be hard? Yes. We still have to do it. If Bitcoin can’t weather this crisis, if the Bitcoin community can’t bring itself to tackle the problem, then I’ll be blunt. None of you deserve the wealth it’s given you. You don’t deserve Bitcoin. You’ve let it down. All that wealth, all the resources society has put at your disposal, will have been wasted. And Bitcoin itself will have little reason to survive beyond the Fourth Industrial Revolution.</p>
+        <p>If this crisis is already too much for Bitcoin, how does its community imagine it will fare on the other side of that revolution? A whole wave of problems is coming. And this is only the appetizer. What do we do, then? Keep getting scared, keep backing away, until we find ourselves at the edge of the cliff with the rest of civilization and there’s nowhere left to go?</p>
+        <p>I think the logic of Bitcoin and the blockchain technology behind it is sound. What remains is to make it work in practice. Money has to take a form suited to what people can produce and how they organize themselves to produce it. The Third Industrial Revolution already gave us mobile payments. After the fourth, who’s going to go back to paper money? It’s too inefficient. To my mind, the logic of Bitcoin fits the world on the other side of the Fourth Industrial Revolution remarkably well.</p>
+        <p>A flush toilet is hardly indispensable to human existence. Good luck persuading people to go back to a world without one. And money, too, has to fit the way people produce things and work together in their time. Whatever form that takes, it will be something new. Maybe it’ll be a currency like Bitcoin. Maybe Bitcoin is just a key. I honestly don’t know. I just don’t see us going back to anything we had before.</p>
+        <h3>Why I Have More Confidence in SHA-256</h3>
+        <p>I have more confidence in SHA-256 than I do in elliptic-curve cryptography. SHA-256 is a complex nonlinear function deliberately designed to withstand cryptanalysis. You can’t point to a single underlying mathematical problem on whose difficulty its security rests. That’s a fundamental difference between SHA-256 and systems such as RSA or elliptic-curve cryptography.</p>
+        <p>With RSA and elliptic curves, you can identify a fairly precise mathematical problem in each case. Find an efficient way to solve it, and a great many applications built on it are in trouble. For SHA-256, we know of no single underlying problem that plays the same role.</p>
+        <figure><a href="../../../images/from-y2k-to-bitcoin/math.png"><img src="../../../images/from-y2k-to-bitcoin/math.png" alt="Elliptic-curve public keys are derived by scalar multiplication. SHA-256 mixes each message block over 64 rounds." width="2560" height="1238" loading="lazy"></a></figure>
+        <p>It would be irresponsible of me to look at all that complexity and conclude that AI could never break SHA-256. A complicated mathematical structure might well conceal a pattern we simply haven’t found yet.</p>
+        <p>Still, I come back to the difference. With elliptic-curve signatures, I can tell you exactly which problem has to stay hard. I give you my public key. Can you work back to my private key? SHA-256 takes its input apart and mixes the pieces, round after round. I can lay every operation out in front of you, and you’ll still be hard pressed to find a shortcut to an input that gives you the result you need.</p>
+        <p>That’s my intuition about why SHA-256 might hold up better in the face of AI. Yes, intuition. :) Maybe we humans still have that one to ourselves, for the time being.</p>
+        <figure><a href="../../../images/from-y2k-to-bitcoin/scenarios.png"><img src="../../../images/from-y2k-to-bitcoin/scenarios.png" alt="Four possible outcomes for Bitcoin: a signature upgrade, more efficient mining hardware, a shortcut in the search for valid hashes, and a threat to reliable transaction confirmations. The last two scenarios need not occur in sequence." width="1444" height="1516" loading="lazy"></a></figure>
+        <h2>3. Can AI Prove How Much Security SHA-256 Gives Us?</h2>
+        <p>AI has proved the Riemann hypothesis. It has also proved that VP ≠ VNP. Cryptographers, too, can put that ability to work in their favor. I wish we’d give more thought to the other possibility AI opens up. It might help us establish just how far our security guarantees reach.</p>
+        <p>Has AI killed mathematics? Hardly. At worst it might put the mathematicians out of a job. Mathematics itself is advancing faster than ever. It’s entering a golden age. As Confucius put it, if I heard the Way in the morning, I could die content that evening. If you’re a mathematician and what you’ve wanted all your life is the truth, could there be a better time to be alive?</p>
+        <p>For more than twenty years, our confidence in SHA-256 has come largely from cryptanalysis. A great many experts have tried to attack it. So far, no one has found an effective way to compromise the full algorithm in practice. AI could change how we assess that security. Alongside faster attacks, it might give us mathematical proofs that certain attacks cannot succeed, or that carrying one out requires at least a certain, very large amount of computation.</p>
+        <p>I’d like to see AI work the question from the other direction, too. Could it prove that no faster algorithm exists? (Could the method we use today already be optimal?) Or could it prove a strict upper limit on how much faster any algorithm can be? A proof about every security property of SHA-256 would be a tall order. Even a sufficiently strong lower bound on the computation required for Bitcoin mining as it is actually done could give this industry considerably more reason for confidence.</p>
+        <figure><a href="../../../images/from-y2k-to-bitcoin/goals.png"><img src="../../../images/from-y2k-to-bitcoin/goals.png" alt="Four possible research goals range from ruling out specific mathematical shortcuts to proving lower bounds in a broad computational model." width="2560" height="1110" loading="lazy"></a></figure>
+        <p>I think the whole industry needs to get moving. There are opportunities for genuine invention here, and we have a responsibility to look after Bitcoin’s long-term security and the confidence people place in it.</p>
+        <ol>
+        <li><strong>Keep track.</strong> Follow developments in AI, mathematics and cryptography, along with Bitcoin security upgrades and shifts in market confidence. Assess the risks to the industry as the evidence comes in.</li>
+        <li><strong>Do the research.</strong> Use AI to study the security of SHA-256 and the room for computational improvements. Look for the next innovation in the vein of ASICBoost. Measure the gains against the actual energy efficiency of today’s ASICs, and build up the expertise to design chips for new proof-of-work algorithms.</li>
+        <li><strong>Work together.</strong> Bring major exchanges, mining pools and custodians together with Bitcoin developers and cryptographers. Support independent research and let the community lead decisions about security upgrades.</li>
+        <li><strong>Earn people’s confidence.</strong> Publish findings that others can verify independently. Be open about the risks and clear about the path to an upgrade. Let people see what this industry is capable of when it faces the cryptographic challenges ahead, and whatever else may follow.</li></ol>
+        <p>We don’t need to wish for the hand of God to slam the brakes on technological progress. The things you hold dear would die with it. We need AI to help prove a strong lower bound on the computational complexity of mining with SHA-256. Bitcoin can change the lock that protects people’s funds without tearing down the whole building.</p>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer shell">
+    <span lang="zh-CN">浩气阁主</span>
+    <a href="../../../">Back to works</a>
+  </footer>
+</body>
+</html>
